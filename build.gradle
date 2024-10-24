@@ -1,0 +1,78 @@
+plugins {
+    id "java-library"
+    id "maven-publish"
+}
+
+apply from: "gradle/libraries.gradle"
+
+version = "3.0.0"
+group = "ru.b.q"
+compileJava.options.encoding = "UTF-8"
+compileTestJava.options.encoding = "UTF-8"
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+    withSourcesJar()
+}
+
+repositories {
+    maven {
+        url "https://maven.repo-ci.sfera.inno.local/repository/q-maven"
+        credentials {
+            username "$nexusUserName"
+            password "$nexusUserPassword"
+        }
+    }
+    maven {
+        url "https://maven.repo-ci.sfera.inno.local/repository/tsau-maven-pub"
+        credentials {
+            username "$nexusUserName"
+            password "$nexusUserPassword"
+        }
+    }
+}
+
+dependencies {
+    implementation "org.springframework.boot:spring-boot-starter-security:${springBootVersion}"
+    implementation "org.springframework.boot:spring-boot-starter-web:${springBootVersion}"
+    implementation "ru.b.p:audit-lib-in-memory-storage:${auditVersion}"
+    implementation "ru.b.p:p-jwt-common-lib:${pJwtVersion}"
+
+    compileOnly "org.projectlombok:lombok:${lombokVersion}"
+
+    annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+    annotationProcessor "org.springframework.boot:spring-boot-configuration-processor:${springBootVersion}"
+
+    testImplementation "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
+
+    testCompileOnly "org.projectlombok:lombok:${lombokVersion}"
+
+    testAnnotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+}
+
+configurations.configureEach {
+    exclude group: "junit", module: "junit"
+    exclude group: "org.junit.vintage", module: "junit-vintage-engine"
+}
+
+tasks.named("compileJava") {
+    inputs.files(tasks.named("processResources"))
+}
+
+test {
+    useJUnitPlatform()
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            from components.java
+        }
+    }
+
+    repositories {
+        mavenLocal()
+    }
+}
