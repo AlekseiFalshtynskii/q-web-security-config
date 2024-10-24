@@ -1,0 +1,10 @@
+{
+  "properties": [
+    {
+      "name": "method-security-config.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Флаг включения конфига секурных методов.",
+      "defaultValue": true
+    }
+  ]
+}
