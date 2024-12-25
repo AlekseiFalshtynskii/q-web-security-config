@@ -1,6 +1,6 @@
 # Библиотека единой веб-конфигурации
 
-#### 3.0.0
+#### 3.0.1
 
 Поддерживает Spring Boot 3, JDK 21
 
@@ -19,7 +19,7 @@
 #### 1. Добавить в зависимости библиотеку
 
 ~~~
-implementation "ru.b.q:q-web-security-config:${qWebSecurityConfigVersion}"
+implementation "ru.b.q:q-web-security-config"
 ~~~
 
 #### 2. Реализовать интерфейс [HasAnyCodifierMethodHandler](src/main/java/ru/b/q/web/security/config/implement/HasAnyCodifierMethodHandler.java) (опционально)
