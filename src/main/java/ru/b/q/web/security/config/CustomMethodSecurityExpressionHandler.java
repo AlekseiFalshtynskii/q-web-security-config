@@ -1,6 +1,7 @@
 package ru.b.q.web.security.config;
 
 import java.util.function.Supplier;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.aopalliance.intercept.MethodInvocation;
 import org.springframework.expression.EvaluationContext;
@@ -10,6 +11,7 @@ import org.springframework.security.access.expression.method.DefaultMethodSecuri
 import org.springframework.security.core.Authentication;
 import ru.b.q.web.security.config.implement.HasAnyCodifierMethodHandler;
 
+@Getter
 @RequiredArgsConstructor
 public class CustomMethodSecurityExpressionHandler extends DefaultMethodSecurityExpressionHandler {
 
