@@ -55,6 +55,7 @@ public class WebSecurityConfig {
       "/swagger-resources/configuration/ui",
       "/swagger-ui.html",
       "/swagger-ui*/**",
+      "/tech/role-description-based-permissions",
       "/webjars/**",
       "/v3/api-docs*/**",
   };

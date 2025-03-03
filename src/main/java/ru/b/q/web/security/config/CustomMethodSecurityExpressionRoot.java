@@ -1,29 +1,30 @@
 package ru.b.q.web.security.config;
 
 import java.util.function.Supplier;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.security.access.expression.SecurityExpressionRoot;
 import org.springframework.security.access.expression.method.MethodSecurityExpressionOperations;
 import org.springframework.security.core.Authentication;
-import ru.b.q.web.security.config.implement.HasAnyCodifierMethodHandler;
+import ru.b.q.web.security.config.implement.WebSecurityCodifierService;
 
 public class CustomMethodSecurityExpressionRoot extends SecurityExpressionRoot implements
     MethodSecurityExpressionOperations {
 
-  private final HasAnyCodifierMethodHandler hasAnyCodifierMethodHandler;
+  private final ObjectProvider<WebSecurityCodifierService> webSecurityCodifierServices;
   private Object filterObject;
   private Object returnObject;
 
   public CustomMethodSecurityExpressionRoot(
       Supplier<Authentication> authentication,
-      HasAnyCodifierMethodHandler hasAnyCodifierMethodHandler
+      ObjectProvider<WebSecurityCodifierService> webSecurityCodifierServices
   ) {
     super(authentication);
-    this.hasAnyCodifierMethodHandler = hasAnyCodifierMethodHandler;
+    this.webSecurityCodifierServices = webSecurityCodifierServices;
   }
 
   @SuppressWarnings("unused")
   public boolean hasAnyCodifier(String... codifiers) {
-    return hasAnyCodifierMethodHandler.hasAnyCodifier(codifiers);
+    return webSecurityCodifierServices.getObject().hasAnyCodifier(codifiers);
   }
 
   @Override
