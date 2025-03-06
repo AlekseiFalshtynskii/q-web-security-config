@@ -1,6 +1,6 @@
 package ru.b.q.web.security.config.implement;
 
-public interface HasAnyCodifierMethodHandler {
+public interface WebSecurityCodifierService {
 
   boolean hasAnyCodifier(String... codifiers);
 }
