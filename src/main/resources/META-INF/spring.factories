@@ -1,0 +1,1 @@
+org.springframework.boot.env.EnvironmentPostProcessor=ru.b.q.web.security.config.WebSecurityEnvironmentPostProcess
