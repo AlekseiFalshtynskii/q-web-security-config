@@ -25,7 +25,7 @@ public class WebSecurityEnvironmentPostProcess implements EnvironmentPostProcess
   private void mergeSpringAutoConfigureExclude(ConfigurableEnvironment environment) {
     var resource = new ClassPathResource("web-security.yml");
     var propertySource = propertySourceLoader.load("spring.autoconfigure.exclude", resource).get(0);
-    var exclude = new HashMap<String, Object>();
+    var mapExclude = new HashMap<String, Object>();
     Object propertyValue;
     var i = 0;
     var j = 0;
@@ -34,7 +34,7 @@ public class WebSecurityEnvironmentPostProcess implements EnvironmentPostProcess
       if (isNull(propertyValue)) {
         break;
       }
-      exclude.put(getPropertyName(j++), propertyValue);
+      mapExclude.put(getPropertyName(j++), propertyValue);
     }
     i = 0;
     while (true) {
@@ -42,9 +42,9 @@ public class WebSecurityEnvironmentPostProcess implements EnvironmentPostProcess
       if (isNull(propertyValue)) {
         break;
       }
-      exclude.put(getPropertyName(j++), propertyValue);
+      mapExclude.put(getPropertyName(j++), propertyValue);
     }
-    environment.getPropertySources().addFirst(new MapPropertySource("spring.autoconfigure.exclude", exclude));
+    environment.getPropertySources().addFirst(new MapPropertySource("spring.autoconfigure.exclude", mapExclude));
   }
 
   private String getPropertyName(int n) {

@@ -7,7 +7,7 @@ plugins {
 apply from: "gradle/libraries.gradle"
 apply from: "gradle/repositories.gradle"
 
-version = "0.0.681"
+version = "0.0.666"
 group = "ru.b.q"
 compileJava.options.encoding = "UTF-8"
 compileTestJava.options.encoding = "UTF-8"
