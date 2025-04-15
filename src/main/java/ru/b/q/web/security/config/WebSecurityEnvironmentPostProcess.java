@@ -3,7 +3,9 @@ package ru.b.q.web.security.config;
 import static java.util.Objects.isNull;
 
 import java.util.HashMap;
+import java.util.stream.Stream;
 import lombok.SneakyThrows;
+import org.apache.commons.lang3.ObjectUtils;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.env.EnvironmentPostProcessor;
 import org.springframework.boot.env.PropertySourceLoader;
@@ -37,12 +39,22 @@ public class WebSecurityEnvironmentPostProcess implements EnvironmentPostProcess
       mapExclude.put(getPropertyName(j++), propertyValue);
     }
     i = 0;
-    while (true) {
-      propertyValue = environment.getProperty(getPropertyName(i++));
-      if (isNull(propertyValue)) {
-        break;
+    var springAutoconfigureExclude = environment.getProperty("SPRING_AUTOCONFIGURE_EXCLUDE");
+    if (isNull(springAutoconfigureExclude)) {
+      while (true) {
+        propertyValue = environment.getProperty(getPropertyName(i++));
+        if (isNull(propertyValue)) {
+          break;
+        }
+        mapExclude.put(getPropertyName(j++), propertyValue);
       }
-      mapExclude.put(getPropertyName(j++), propertyValue);
+    } else {
+      var excludes = Stream.of(springAutoconfigureExclude.split(","))
+          .filter(ObjectUtils::isNotEmpty)
+          .toList();
+      for (var value : excludes) {
+        mapExclude.put(getPropertyName(j++), value);
+      }
     }
     environment.getPropertySources().addFirst(new MapPropertySource("spring.autoconfigure.exclude", mapExclude));
   }
