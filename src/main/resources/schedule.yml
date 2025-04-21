@@ -1,0 +1,3 @@
+schedule:
+  q-username: ${Q_USERNAME:QSchedulerUser}
+  q-token: ${Q_TOKEN:secret}

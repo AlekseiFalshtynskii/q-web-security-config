@@ -40,6 +40,7 @@ import org.springframework.web.filter.CorsFilter;
 @Configuration
 @ComponentScan(basePackageClasses = {
     MethodSecurityConfig.class,
+    ScheduledAspect.class,
 })
 @EnableMethodSecurity
 @EnableWebSecurity

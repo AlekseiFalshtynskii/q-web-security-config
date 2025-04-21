@@ -5,6 +5,14 @@
       "type": "java.lang.Boolean",
       "description": "Флаг включения конфига секурных методов.",
       "defaultValue": true
+    },
+    {
+      "name": "schedule.q-username",
+      "defaultValue": "QSchedulerUser"
+    },
+    {
+      "name": "schedule.q-token",
+      "defaultValue": "secret"
     }
   ]
 }
