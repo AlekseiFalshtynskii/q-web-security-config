@@ -7,7 +7,7 @@ plugins {
 apply from: "gradle/libraries.gradle"
 apply from: "gradle/repositories.gradle"
 
-version = "3.2.0"
+version = "3.2.1"
 group = "ru.b.q"
 compileJava.options.encoding = "UTF-8"
 compileTestJava.options.encoding = "UTF-8"
@@ -26,11 +26,13 @@ dependencyManagement {
 }
 
 dependencies {
+    implementation "org.aspectj:aspectjweaver"
     implementation "org.springframework.boot:spring-boot-starter-security"
     implementation "org.springframework.boot:spring-boot-starter-undertow"
     implementation "org.springframework.boot:spring-boot-starter-web"
     implementation "ru.b.p:audit-lib-in-memory-storage"
     implementation "ru.b.p:p-jwt-common-lib"
+    implementation "ru.b.q:q-yaml"
 
     compileOnly "org.projectlombok:lombok"
 

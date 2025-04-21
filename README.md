@@ -1,6 +1,6 @@
 # Библиотека единой веб-конфигурации
 
-#### 3.2.0
+#### 3.2.1
 
 Поддерживает Spring Boot 3.3.4, JDK 21
 
@@ -40,3 +40,12 @@ method-security-config:
 [CustomMethodSecurityExpressionHandler](src/main/java/ru/b/q/web/security/config/CustomMethodSecurityExpressionHandler.java)\
 [CustomMethodSecurityExpressionRoot](src/main/java/ru/b/q/web/security/config/CustomMethodSecurityExpressionRoot.java)
 
+#### 4. Поддерживаемые настройки application.yml
+
+Технический пользователь для операций по расписанию
+
+~~~
+schedule:
+  q-username: ${Q_USERNAME:QSchedulerUser}
+  q-token: ${Q_TOKEN:secret}
+~~~
