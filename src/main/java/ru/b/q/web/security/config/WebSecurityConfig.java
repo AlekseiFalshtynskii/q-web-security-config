@@ -50,6 +50,8 @@ public class WebSecurityConfig {
       "/actuator/**",
       "/configuration/security",
       "/configuration/ui",
+      "/git-info",
+      "/git-info-list",
       "/internal/**",
       "/login",
       "/swagger-resources",
