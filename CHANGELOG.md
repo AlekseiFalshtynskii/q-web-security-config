@@ -1,3 +1,7 @@
+### 3.2.3 (??.08.2025)
+
+- Методы x-tyk, x-tyk-config, x-tyk-configuration добавлены в исключения для swagger
+
 ### 3.2.2 (17.07.2025)
 
 - Методы git-info и git-info-list добавлены в исключения для swagger
