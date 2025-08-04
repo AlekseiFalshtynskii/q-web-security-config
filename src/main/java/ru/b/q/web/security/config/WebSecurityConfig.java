@@ -59,8 +59,11 @@ public class WebSecurityConfig {
       "/swagger-ui.html",
       "/swagger-ui*/**",
       "/tech/role-description-based-permissions",
-      "/webjars/**",
       "/v3/api-docs*/**",
+      "/webjars/**",
+      "/x-tyk/*",
+      "/x-tyk-config/*",
+      "/x-tyk-configuration/*",
   };
 
   @Bean
