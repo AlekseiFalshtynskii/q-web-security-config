@@ -61,9 +61,8 @@ public class WebSecurityConfig {
       "/tech/role-description-based-permissions",
       "/v3/api-docs*/**",
       "/webjars/**",
-      "/x-tyk/*",
-      "/x-tyk-config/*",
-      "/x-tyk-configuration/*",
+      "/x-tyk*",
+      "/x-tyk*/*",
   };
 
   @Bean
