@@ -75,6 +75,7 @@ public class WebSecurityConfig {
         .cors(cors -> corsConfigurationSource())
         .csrf(AbstractHttpConfigurer::disable)
         .sessionManagement(session -> session.sessionCreationPolicy(STATELESS))
+        .securityMatcher("/**")
         .authorizeHttpRequests(auth -> auth
             .requestMatchers(NON_SECURED_RESOURCES).permitAll()
             .anyRequest().authenticated()
@@ -109,7 +110,7 @@ public class WebSecurityConfig {
     config.addAllowedMethod(PATCH);
     config.addAllowedMethod(DELETE);
     config.addAllowedMethod(OPTIONS);
-    config.setAllowCredentials(false);
+    config.setAllowCredentials(true);
     config.addAllowedHeader(ALL);
     config.addExposedHeader("X-Auth-Token");
     config.addExposedHeader(AUTHORIZATION);
