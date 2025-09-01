@@ -13,8 +13,13 @@ public class RequestHeaderAuthenticationWithLoginFilter extends RequestHeaderAut
   @Override
   protected Object getPreAuthenticatedPrincipal(HttpServletRequest request) {
     return ofNullable(getAuthorizationHeader(request))
-        .map(authorization -> (String) extractTokenPayloadAsMapFromAuthorization(authorization).get(UID))
-        .map(sub -> sub.split("@")[0])
+        .map(authorization -> {
+          var map = extractTokenPayloadAsMapFromAuthorization(authorization);
+          if (map.containsKey(UID)) {
+            return ((String) map.get(UID)).split("@")[0];
+          }
+          return map.get("uid"); // DBO
+        })
         .orElse(null);
   }
 
